@@ -4,7 +4,7 @@ from app.modelos.cliente import Cliente
 
 class ClienteRepositorio:
     def __init__(self,banco_de_dados: BancoDeDadosLocal):
-        self.db=banco_de_dados
+        self.bd=banco_de_dados
 
 
     async def listar_clientes(self)->list[Cliente]:
@@ -17,3 +17,15 @@ class ClienteRepositorio:
                 for linha in linhas
             ]
             return clientes
+        
+
+    async def obter_cliente(self,cliente_id:id)->Cliente |None:
+        with self.bd.conectar() as conexao:
+            cursor = conexao.cursor()
+            cursor.execute(
+                "SELECT id,nome,email,telefone from clientes where id = ?",(cliente_id,)
+            )
+            linha = cursor.fetchone()
+            if linha:
+                return Cliente(id_ =linha[0],nome=linha[1],email=linha[2],telefone=linha[3])
+            return None
