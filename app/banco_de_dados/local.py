@@ -1,13 +1,16 @@
 import sqlite3
 from contextlib import contextmanager
-class BancoDeDadosLocal():
-    def __init__(self,nome_arquivo='techlog.db'):
-        self.nome_arquivo=nome_arquivo
 
+
+class BancoDeDadosLocal:
+
+    def __init__(self, nome_arquivo='techlog.db'):
+        self.nome_arquivo = nome_arquivo
 
     @contextmanager
     def conectar(self):
-        conexao=sqlite3.connect(self.nome_arquivo)
+        conexao = sqlite3.connect(self.nome_arquivo)
+
         try:
             yield conexao
             conexao.commit()
@@ -17,16 +20,20 @@ class BancoDeDadosLocal():
         finally:
             conexao.close()
 
-
     def inicializar_banco(self):
         with self.conectar() as conexao:
-            cursor = self.conexao.cursor()
+            cursor = conexao.cursor()
+
             cursor.execute('''
-                    CREATE TABLE IF NOT EXISTS clientes (
-                       id INTEGER PRIMARY KEY AUTOINCREMENT,
-                       nome TEXT NOT NULL,
-                       email TEXT NOT NULL,
-                       telefone TEXT NOT NULL
-                )
-            ''')
+    CREATE TABLE IF NOT EXISTS usuarios (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL,
+        email TEXT NOT NULL,
+        senha TEXT NOT NULL
+    )
+''')
+
             print("Banco de dados inicializado")
+
+
+

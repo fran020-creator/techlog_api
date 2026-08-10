@@ -41,3 +41,6 @@ dist/
 
 # FastAPI / Uvicorn
 *.pid
+
+# Chamadas HTTP locais (arquivo de teste de API)
+chamados.http
